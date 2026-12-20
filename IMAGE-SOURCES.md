@@ -1,8 +1,8 @@
 # JUST NOW image inventory
 
-The supplied logo and two founder photographs in public/ are the only client images used. The supplied layout is a visual reference only. No third-party food images are included.
+The supplied logo and two founder photographs in client-files/ are the only client images used. The supplied layout is a visual reference only. No third-party food images are included.
 
-The eleven food and serving illustrations below were created using the built-in OpenAI image generation tool. Original PNGs are in originals/ and the responsive WebP files are built into dist/assets/. These show illustrative dishes, not evidence of actual presentation or portion sizes.
+The eleven food and serving illustrations below were created using the built-in OpenAI image generation tool. Original PNGs are in originals/ and the responsive WebP files used by the site are in public/assets/. These show illustrative dishes, not evidence of actual presentation or portion sizes.
 
 ## originals/thali.png
 
@@ -30,7 +30,7 @@ Original photorealistic editorial food photograph for a premium Indian vegetaria
 
 ## Redesign additions (December 2026)
 
-Generated with `scripts/codex-imagegen.mjs` using the shared style in `image.config.mjs`. Each has one placement.
+Generated with Codex image generation. Each has one placement.
 
 - `originals/hero-wide.png` — landscape 1536×1024, premium. Desktop and tablet home hero. Brass thali and open steel tiffin on forest-green linen, food on the right, empty cloth on the left for the headline.
 - `originals/hero-tall.png` — portrait 1024×1536, premium. Mobile home hero, same scene with empty cloth at the top so the headline sits on brand green and the food stays sharp below it.
