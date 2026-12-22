@@ -2370,7 +2370,7 @@ tfoot td {
   font-weight: 700;
   color: var(--on-dark-soft);
 }
-.rates-table .plate {
+.rates .plate {
   display: block;
   width: min(100%, 168px);
   aspect-ratio: 1;
@@ -2379,12 +2379,12 @@ tfoot td {
   border: 5px solid var(--turmeric);
   border-radius: 50%;
 }
-.rates-table .plate img {
+.rates .plate img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.rates-table .medal {
+.rates .medal {
   position: relative;
   display: inline-grid;
   margin-top: -30px;
@@ -2394,12 +2394,12 @@ tfoot td {
   color: var(--forest);
   line-height: 1.1;
 }
-.rates-table .medal b {
+.rates .medal b {
   margin: 0;
   font: 400 1.5rem/1.1 var(--display);
   color: inherit;
 }
-.rates-table .medal small {
+.rates .medal small {
   font: 700 0.75rem/1.2 var(--sans);
 }
 .rates-table thead strong {
@@ -2491,8 +2491,86 @@ tfoot td {
     justify-items: start;
   }
 }
-/* Phones: each plan length becomes its own block, with the four meals listed under it. */
+/* Phones: tap a plate to see that meal's prices. The picker needs JavaScript, so without it every
+   meal is listed under each plan length instead. */
+.rates-pick,
+.rates-holds {
+  display: none;
+}
 @media (max-width: 760px) {
+  .rates .section-head {
+    margin-bottom: 30px;
+  }
+  .js .rates-pick {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .rates-pick button {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--on-dark-soft);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rates-pick .plate {
+    border-width: 3px;
+    border-color: var(--line-dark);
+    transition:
+      border-color 0.25s,
+      transform 0.3s var(--ease);
+    transform: scale(0.88);
+  }
+  .rates-pick .plate img {
+    opacity: 0.65;
+    transition: opacity 0.25s;
+  }
+  .rates-pick .medal {
+    margin-top: -16px;
+    padding: 4px 10px 5px;
+    background: var(--forest-deep);
+    color: var(--on-dark);
+    transition:
+      background 0.25s,
+      color 0.25s;
+  }
+  .rates-pick .medal b {
+    font-size: 1.05rem;
+  }
+  .rates-pick strong {
+    margin-top: 6px;
+    font: 400 1.12rem/1.3 var(--display);
+  }
+  .rates-pick [aria-pressed='true'] {
+    color: #fffaf0;
+  }
+  .rates-pick [aria-pressed='true'] .plate {
+    border-color: var(--turmeric);
+    transform: none;
+  }
+  .rates-pick [aria-pressed='true'] .plate img {
+    opacity: 1;
+  }
+  .rates-pick [aria-pressed='true'] .medal {
+    background: var(--turmeric);
+    color: var(--forest);
+  }
+  .js .rates-holds {
+    display: block;
+    margin: 14px auto 0;
+    min-height: 3em;
+    max-width: 300px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    text-align: center;
+    text-wrap: balance;
+  }
   .rates-board .rates-table,
   .rates-table tbody {
     display: block;
@@ -2505,73 +2583,51 @@ tfoot td {
     clip-path: inset(50%);
   }
   .rates-table tbody tr {
-    display: block;
-    padding: 18px 18px 8px;
-    border: 1px solid var(--line-dark);
-    border-radius: var(--r);
-    background: rgba(255, 255, 255, 0.05);
-  }
-  .rates-table tbody tr + tr {
-    margin-top: 14px;
-  }
-  .rates-board .rates-table tbody th {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    padding: 0 0 12px;
+    column-gap: 12px;
+    padding-block: 16px;
+    border-top: 1px solid var(--line-dark);
   }
-  .rates-table tbody th span {
-    margin: 4px 0 0 10px;
+  .js .rates-table tbody tr:first-child {
+    margin-top: 12px;
   }
-  .rates-table tbody th em {
-    margin: 0 0 0 auto;
+  .rates-board .rates-table tbody th,
+  .rates-board .rates-table tbody td {
+    padding: 0;
+    border: 0;
   }
   .rates-board .rates-table tbody td {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: baseline;
-    gap: 10px;
-    padding: 10px 0;
+    grid-column: 2;
     text-align: right;
   }
-  .rates-board .rates-table tbody td:last-child {
-    border-bottom: 0;
+  .js .rates-table td:not(.on) {
+    display: none;
   }
-  .rates-table td::before {
+  html:not(.js) .rates-table td::before {
     content: attr(data-meal);
-    text-align: left;
-    font-weight: 600;
+    display: block;
+    margin-top: 8px;
   }
   .rates-board .rates-table tbody tr:hover th,
   .rates-board .rates-table tbody tr:hover td {
     background: none;
   }
-  .rates-table .cost:last-child {
-    grid-column: 2 / -1;
-  }
   .rates-table del {
     display: inline;
     margin-right: 4px;
   }
-  .rates-table .cost b {
-    font-size: 1.3rem;
+  .rates-foot {
+    margin-top: 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-dark);
   }
   .rates-foot,
   .rates-foot .buttons {
     display: grid;
     justify-items: stretch;
     width: 100%;
-  }
-}
-
-@media (max-width: 760px) {
-  .rates-table td small {
-    min-width: 5.7em;
-  }
-}
-@media (max-width: 370px) {
-  .rates-table del {
-    display: block;
-    margin: 0;
   }
 }
 

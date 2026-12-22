@@ -36,7 +36,7 @@ Until it is set, WhatsApp buttons stay hidden and the forms tell visitors enquir
 
 ## Preview locally
 
-Opening `public/index.html` directly in a browser works for viewing, but the menu links use clean URLs like `/meal-plans`, which only resolve on Vercel. For a faithful local preview run `vercel dev`, or any static server that maps `/page` to `page.html`.
+Run the `static-preview` entry in `.claude/launch.json` (needs only Python) and open `http://localhost:4400`. It serves clean URLs like `/meal-plans` the way Vercel does. `vercel dev` also works. Opening `public/index.html` directly shows the page, but the menu links will not resolve.
 
 ## Editing content
 
@@ -52,5 +52,5 @@ Opening `public/index.html` directly in a browser works for viewing, but the men
 - Supply the kitchen's WhatsApp number (see above).
 - Verify steamed rice and the 500 g veg dum biryani portion. The supplied Word document flags both as interpretations of the handwritten menu.
 - Confirm the founder's experience. The site says 30 years. The original brief in `client-files/` says 40.
-- Confirm the 5%, 10% and 15% plan discounts, and whether delivery charges or GST are extra.
+- Confirm whether delivery charges or GST are extra.
 - Approve trial terms, the privacy wording and the illustrative food photos. The generated photos are illustrative. The founder pictures and logo come from the client.
