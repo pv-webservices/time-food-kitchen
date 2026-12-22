@@ -135,7 +135,7 @@ if (form) {
     const label = (name) => form.elements[name]?.selectedOptions?.[0]?.textContent.trim()
     const intro =
       values.topic === 'trial'
-        ? 'Hello Just Now! I would like to request a 3-day free trial.'
+        ? 'Hello Just Now! I would like to request a 3-day trial.'
         : 'Hello Just Now! Enquiry: ' + label('topic')
     const lines = [
       intro,

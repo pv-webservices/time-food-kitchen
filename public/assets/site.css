@@ -1512,7 +1512,7 @@ a.tile:hover {
   color: var(--on-dark-soft);
 }
 .days b {
-  font-size: 1.9rem;
+  font-size: 1.4rem;
   line-height: 1.15;
 }
 .six.feature .six-copy {
@@ -1543,7 +1543,7 @@ a.tile:hover {
     padding: 10px 2px 8px;
   }
   .days b {
-    font-size: 1.5rem;
+    font-size: 1.05rem;
   }
   .days small {
     font-size: 0.6rem;
@@ -2322,6 +2322,259 @@ tfoot td {
   }
 }
 
+/* ───────── Plan prices ───────── */
+.rates {
+  background: radial-gradient(circle at 88% 0, rgba(255, 210, 44, 0.14), transparent 38%), var(--forest);
+  color: var(--on-dark);
+}
+.rates h2 {
+  color: #fffaf0;
+}
+.rates h2 em {
+  color: var(--turmeric);
+}
+.rates p {
+  color: var(--on-dark-soft);
+}
+.rates .eyebrow {
+  color: var(--turmeric);
+}
+.rates-board .rates-table {
+  min-width: 0;
+  table-layout: fixed;
+}
+.rates-board .rates-table th,
+.rates-board .rates-table td {
+  position: static;
+  padding: 20px 14px;
+  border-bottom: 1px solid var(--line-dark);
+  background: none;
+  color: var(--on-dark);
+  text-align: center;
+  vertical-align: middle;
+  transition: background 0.25s;
+}
+.rates-board .rates-table thead th {
+  padding: 0 14px 26px;
+  vertical-align: top;
+  font: 400 1rem/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rates-board .rates-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.rates-board .rates-table thead th:first-child {
+  vertical-align: bottom;
+  font-weight: 700;
+  color: var(--on-dark-soft);
+}
+.rates-table .plate {
+  display: block;
+  width: min(100%, 168px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 5px solid var(--turmeric);
+  border-radius: 50%;
+}
+.rates-table .plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.rates-table .medal {
+  position: relative;
+  display: inline-grid;
+  margin-top: -30px;
+  padding: 6px 18px 8px;
+  border-radius: 999px;
+  background: var(--turmeric);
+  color: var(--forest);
+  line-height: 1.1;
+}
+.rates-table .medal b {
+  margin: 0;
+  font: 400 1.5rem/1.1 var(--display);
+  color: inherit;
+}
+.rates-table .medal small {
+  font: 700 0.75rem/1.2 var(--sans);
+}
+.rates-table thead strong {
+  display: block;
+  margin-top: 12px;
+  font: 400 1.6rem/1.2 var(--display);
+  color: #fffaf0;
+}
+.rates-table thead .holds {
+  display: block;
+  max-width: 190px;
+  margin: 6px auto 0;
+  font: 400 0.9rem/1.45 var(--sans);
+  color: var(--on-dark-soft);
+  text-wrap: balance;
+}
+.rates-table tbody th strong {
+  display: block;
+  font: 400 1.5rem/1.2 var(--display);
+  color: #fffaf0;
+}
+.rates-table tbody th span {
+  margin-right: 10px;
+  font-weight: 400;
+  font-size: 0.92rem;
+  color: var(--on-dark-soft);
+}
+.rates-table tbody th em {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--turmeric);
+  color: var(--forest);
+  font: 700 0.82rem/1.4 var(--sans);
+  white-space: nowrap;
+}
+.rates-table tbody th em.flat {
+  padding-inline: 0;
+  background: none;
+  color: var(--on-dark-soft);
+  font-weight: 600;
+}
+.rates-board .rates-table tbody tr:hover th,
+.rates-board .rates-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+.rates-table .cost {
+  display: block;
+  white-space: nowrap;
+}
+.rates-table .cost b {
+  font: 400 1.65rem/1.2 var(--display);
+  color: #fffaf0;
+}
+.rates-table del {
+  margin-right: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--on-dark-soft);
+}
+.rates-table td small {
+  white-space: nowrap;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--turmeric);
+}
+.rates-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px 48px;
+  margin-top: 34px;
+}
+.rates-foot p {
+  max-width: 600px;
+  font-size: 0.94rem;
+}
+.rates-foot .buttons {
+  flex: none;
+}
+@media (max-width: 1080px) {
+  .rates-table del {
+    display: block;
+    margin: 0;
+  }
+  .rates-foot {
+    display: grid;
+    justify-items: start;
+  }
+}
+/* Phones: each plan length becomes its own block, with the four meals listed under it. */
+@media (max-width: 760px) {
+  .rates-board .rates-table,
+  .rates-table tbody {
+    display: block;
+  }
+  .rates-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .rates-table tbody tr {
+    display: block;
+    padding: 18px 18px 8px;
+    border: 1px solid var(--line-dark);
+    border-radius: var(--r);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .rates-table tbody tr + tr {
+    margin-top: 14px;
+  }
+  .rates-board .rates-table tbody th {
+    display: flex;
+    align-items: center;
+    padding: 0 0 12px;
+  }
+  .rates-table tbody th span {
+    margin: 4px 0 0 10px;
+  }
+  .rates-table tbody th em {
+    margin: 0 0 0 auto;
+  }
+  .rates-board .rates-table tbody td {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0;
+    text-align: right;
+  }
+  .rates-board .rates-table tbody td:last-child {
+    border-bottom: 0;
+  }
+  .rates-table td::before {
+    content: attr(data-meal);
+    text-align: left;
+    font-weight: 600;
+  }
+  .rates-board .rates-table tbody tr:hover th,
+  .rates-board .rates-table tbody tr:hover td {
+    background: none;
+  }
+  .rates-table .cost:last-child {
+    grid-column: 2 / -1;
+  }
+  .rates-table del {
+    display: inline;
+    margin-right: 4px;
+  }
+  .rates-table .cost b {
+    font-size: 1.3rem;
+  }
+  .rates-foot,
+  .rates-foot .buttons {
+    display: grid;
+    justify-items: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .rates-table td small {
+    min-width: 5.7em;
+  }
+}
+@media (max-width: 370px) {
+  .rates-table del {
+    display: block;
+    margin: 0;
+  }
+}
+
 /* Difference cards */
 .difference {
   background: var(--cream);
@@ -2692,6 +2945,7 @@ tfoot td {
 .hero :focus-visible,
 .pagehead :focus-visible,
 .six :focus-visible,
+.rates :focus-visible,
 .trial-copy :focus-visible,
 .topbar:focus-visible {
   outline-color: var(--turmeric);
