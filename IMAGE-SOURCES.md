@@ -1,6 +1,6 @@
 # JUST NOW image inventory
 
-The supplied logo and two founder photographs in client-files/ are the only client images used. The supplied layout is a visual reference only. No third-party food images are included.
+The supplied logo (`client-files/new-website-logo.jpeg`) and two founder photographs in client-files/ are the only client images used. The web logo files `logo-240.webp`, `logo-480.webp` and `icon-180.png` are the supplied logo with its black surround removed. The supplied layout is a visual reference only. No third-party food images are included.
 
 The eleven food and serving illustrations below were created using the built-in OpenAI image generation tool. Original PNGs are in originals/ and the responsive WebP files used by the site are in public/assets/. These show illustrative dishes, not evidence of actual presentation or portion sizes.
 
@@ -34,6 +34,17 @@ Generated with Codex image generation. Each has one placement.
 
 - `originals/hero-wide.png` — landscape 1536×1024, premium. Desktop and tablet home hero. Brass thali and open steel tiffin on forest-green linen, food on the right, empty cloth on the left for the headline.
 - `originals/hero-tall.png` — portrait 1024×1536, premium. Mobile home hero, same scene with empty cloth at the top so the headline sits on brand green and the food stays sharp below it.
-- `originals/roti-tawa.png` — portrait 1024×1536, medium. "Freshly prepared" bento tile on the home page and the values section of Our Story. Hands lifting a puffed phulka from an iron tawa.
-- `originals/fresh-produce.png` — landscape 1536×1024, medium. "Everyday homestyle staples" bento tile. Vegetables, lentils, rice, flour and spices on limestone.
+- `originals/roti-tawa.png` — portrait 1024×1536, medium. Values section of the About page. Hands lifting a puffed phulka from an iron tawa.
+- `originals/fresh-produce.png` — landscape 1536×1024, medium. Not used on the site at present. Vegetables, lentils, rice, flour and spices on limestone.
 - `originals/tiffin-packed.png` — square 1254×1254, medium. Free-trial panel and the FAQ page header. Open steel tiffin with dal, green beans, rice and chapatis.
+
+## Brand refresh additions (December 2026)
+
+Generated with Codex image generation. Illustrative, not photographs of the actual kitchen, staff or packing.
+
+- `originals/biryani-container.png`: veg dum biryani container for 2. Exported as `biryani-for-two-900/1536.webp`.
+- `originals/bowls-sheet.png`: six food bowls, cut out as `bowl-*.webp` for the rotating ring on the home page.
+- `originals/hygiene-sheet.png`: six kitchen-safety pictures, cut out as `safe-*.webp`.
+- `originals/mumbai-delivery.png`: delivery scene. Exported as `mumbai-delivery-800/1536.webp`.
+- `originals/pattern-green.png`: line-art food pattern. Exported as `pattern-light.webp` and `pattern-dark.webp`.
+- `originals/spice-corners.png`: spices and herbs, cut out as `spice-left.webp` and `spice-right.webp`.

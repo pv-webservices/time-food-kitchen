@@ -15,13 +15,6 @@ function openWhatsApp(text) {
   link.click()
   link.remove()
 }
-// WhatsApp buttons stay hidden until a number is set in assets/config.js.
-if (whatsapp) {
-  const hello = 'Hello Just Now, I would like to know more about your vegetarian meal plans.'
-  document.querySelectorAll('[data-wa]').forEach((el) => (el.hidden = false))
-  document.querySelectorAll('[data-wa-link]').forEach((a) => (a.href = waUrl(hello)))
-  document.querySelectorAll('[data-no-wa]').forEach((el) => (el.hidden = true))
-}
 
 const root = document.documentElement
 root.classList.add('js')
@@ -32,13 +25,21 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const header = document.querySelector('header.site')
 const toggle = document.querySelector('.toggle')
 const scrim = document.querySelector('.scrim')
+const drawerClose = document.querySelector('.drawer-close')
 const isOpen = () => toggle.getAttribute('aria-expanded') === 'true'
 function setMenu(open) {
   toggle.setAttribute('aria-expanded', String(open))
   toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
   root.classList.toggle('menu-open', open)
 }
-toggle.addEventListener('click', () => setMenu(!isOpen()))
+drawerClose.addEventListener('click', () => {
+  setMenu(false)
+  toggle.focus()
+})
+toggle.addEventListener('click', () => {
+  setMenu(!isOpen())
+  if (isOpen()) drawerClose.focus({ preventScroll: true })
+})
 scrim.addEventListener('click', () => setMenu(false))
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && isOpen()) {
@@ -51,6 +52,37 @@ document.addEventListener('focusin', (e) => {
   if (isOpen() && !e.target.closest('#navigation,.toggle')) setMenu(false)
 })
 matchMedia('(max-width:1080px)').addEventListener('change', () => setMenu(false))
+
+/* ── WhatsApp chat card (desktop). Without JavaScript the button is a plain WhatsApp link. ── */
+const waWidget = document.querySelector('.wa-widget')
+const waPanel = waWidget.querySelector('.wa-panel')
+const waButton = waWidget.querySelector('.wa-float')
+waButton.setAttribute('role', 'button')
+waButton.setAttribute('aria-controls', 'wa-panel')
+function setChat(open, returnFocus = false) {
+  waPanel.hidden = !open
+  waWidget.classList.toggle('open', open)
+  waButton.setAttribute('aria-expanded', String(open))
+  if (returnFocus) waButton.focus()
+}
+setChat(false)
+waButton.addEventListener('click', (event) => {
+  event.preventDefault()
+  setChat(waPanel.hidden)
+})
+waButton.addEventListener('keydown', (event) => {
+  if (event.key !== ' ') return
+  event.preventDefault()
+  setChat(waPanel.hidden)
+})
+waPanel.querySelector('.wa-close').addEventListener('click', () => setChat(false, true))
+waPanel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setChat(false)))
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !waPanel.hidden) setChat(false, true)
+})
+document.addEventListener('click', (event) => {
+  if (!waPanel.hidden && !waWidget.contains(event.target)) setChat(false)
+})
 
 /* ── Compact header and mobile dock on scroll ── */
 const dock = document.querySelector('.dock')
