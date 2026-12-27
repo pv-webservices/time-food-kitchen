@@ -57,6 +57,7 @@ Run the `static-preview` entry in `.claude/launch.json` (needs only Python) and 
 - Supply the price of the 2-person veg dum biryani container.
 - Confirm the food-safety statements (WHO food-safety practices, masks and gloves, daily temperature checks, hand sanitising, sealed packing). They are published as the kitchen's own promises.
 - Confirm the address wording: Near Paper Box, Mahakali Caves Road, Andheri East, Mumbai – 400093.
-- Verify steamed rice and the 500 g veg dum biryani portion. The supplied Word document flags both as interpretations of the handwritten menu.
+- Verify the steamed rice portion. The supplied Word document flags it as an interpretation of the handwritten menu.
+- Do not state a weight for the veg dum biryani. The client asked for it to be removed; the separate container is described as serving 2.
 - Confirm the founder's experience. The site says 30 years. The original brief in `client-files/` says 40.
 - Approve trial terms, the privacy wording and the illustrative food photos. The generated photos are illustrative. The founder pictures and logo come from the client.
