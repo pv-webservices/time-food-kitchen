@@ -62,21 +62,6 @@ address {
 .topbar p {
   color: inherit;
 }
-.tb-phone {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: 8px;
-  padding-block: 9px;
-  color: var(--turmeric);
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.tb-phone:hover {
-  text-decoration: underline;
-}
 .tb-note {
   display: inline-flex;
   align-items: center;
@@ -84,34 +69,6 @@ address {
 }
 .tb-note svg {
   color: var(--turmeric);
-}
-.tb-by {
-  justify-self: end;
-}
-.tb-by b {
-  color: var(--turmeric);
-}
-.tb-veg {
-  display: none;
-  align-items: center;
-  gap: 8px;
-}
-.tb-veg .vegmark {
-  width: 15px;
-  height: 15px;
-}
-.tb-veg .vegmark i {
-  width: 6px;
-  height: 6px;
-}
-/* On wide screens the header already names the parent brand. */
-@media (min-width: 1321px) {
-  .tb-parent {
-    display: none;
-  }
-  .tb-veg {
-    display: inline-flex;
-  }
 }
 @media (max-width: 900px) {
   .topbar-in {
@@ -122,10 +79,6 @@ address {
   }
   .tb-note {
     display: none;
-  }
-  .tb-by {
-    font-size: 0.78rem;
-    text-align: right;
   }
 }
 
@@ -501,7 +454,8 @@ header.compact .brand img {
     padding-inline: 18px;
   }
 }
-@media (max-width: 340px) {
+/* The numbers are in the top bar and the call button is in the bottom bar. */
+@media (max-width: 389px) {
   .head-icon {
     display: none;
   }
@@ -524,22 +478,11 @@ header.compact .brand img {
   border-radius: 0 0 var(--r-xl) var(--r-xl);
   z-index: 1;
 }
-.ticker {
-  margin-top: calc(-1 * var(--r-xl));
-  padding-top: var(--r-xl);
-  border: 0;
-}
 .pair .btn {
   min-width: 190px;
 }
 .hero .textlink {
   margin-top: 22px;
-}
-.hero-facts b {
-  white-space: nowrap;
-}
-.hero-facts {
-  margin-top: 34px;
 }
 @media (max-width: 760px) {
   .hero-grid {
@@ -566,9 +509,6 @@ header.compact .brand img {
   }
   .buttons.pair .btn > svg:last-child:not(:first-child) {
     display: none;
-  }
-  .hero-facts b {
-    font-size: 1.35rem;
   }
 }
 
@@ -818,15 +758,11 @@ header.compact .brand img {
 }
 
 /* ───────── Dark patterned panels ───────── */
-.rates,
 .pagehead,
 .parent,
 .six {
   background: radial-gradient(circle at 90% 0, rgba(249, 190, 18, 0.2), transparent 36%), var(--pat-light),
     linear-gradient(165deg, #06502a, #012a12 75%);
-}
-.rates {
-  border-radius: var(--r-xl);
 }
 .pagehead,
 .six.feature {
@@ -1076,20 +1012,8 @@ header.compact .brand img {
   margin-top: 16px;
   max-width: 500px;
 }
-.deliver .days {
-  margin: 26px 0 18px;
-}
-.deliver .days li {
-  border-color: var(--line);
-  background: var(--paper);
-}
-.deliver .days small {
-  color: var(--body);
-}
-.deliver .days b {
-  color: var(--forest);
-}
 .place {
+  margin-top: 24px;
   display: grid;
   grid-template-columns: 48px 1fr;
   align-items: center;
@@ -1514,16 +1438,118 @@ span.nowrap.nowrap.nowrap {
   }
 }
 @media (max-width: 350px) {
-  .tb-phone {
-    gap: 5px;
-    font-size: 0.82rem;
-  }
-  .tb-by {
-    font-size: 0.66rem;
-    white-space: nowrap;
-  }
   .trial-copy h1,
   .trial-copy h2 {
     font-size: 2rem;
+  }
+}
+
+/* ───────── Two numbers, opening hours and the parent company ───────── */
+.tb-phones,
+.tb-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.tb-phones svg,
+.tb-hours svg {
+  color: var(--turmeric);
+}
+.tb-phones a {
+  padding-block: 9px;
+  color: var(--turmeric);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.tb-phones a:hover {
+  text-decoration: underline;
+}
+.tb-phones a + a {
+  margin-left: 4px;
+  padding-left: 13px;
+  background: linear-gradient(rgba(255, 246, 220, 0.4), rgba(255, 246, 220, 0.4)) left center / 1px 16px no-repeat;
+}
+.tb-hours {
+  justify-self: end;
+  font-weight: 600;
+}
+.foot-hours {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 5px;
+}
+.foot-hours svg {
+  color: var(--turmeric);
+}
+.parent-logo {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-inline: auto;
+}
+/* Not enough room for one line here, so the wording stacks beside the logo. */
+@media (max-width: 1320px) {
+  .brand .brand-by {
+    display: block;
+    max-width: 76px;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  .brand .brand-by b {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 1080px) {
+  .drawer-talk .btn {
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+  .drawer-addr {
+    margin: 0;
+  }
+  .drawer-addr + .drawer-addr {
+    padding-top: 0;
+  }
+}
+@media (max-width: 760px) {
+  .topbar {
+    font-size: 0.82rem;
+  }
+  .tb-cc,
+  .tb-open {
+    display: none;
+  }
+  .tb-phones,
+  .tb-hours {
+    gap: 6px;
+  }
+  .tb-phones a {
+    font-size: 0.88rem;
+  }
+  .tb-phones a + a {
+    margin-left: 1px;
+    padding-left: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+}
+@media (max-width: 350px) {
+  .topbar .wrap {
+    width: calc(100% - 20px);
+  }
+  .topbar {
+    font-size: 0.74rem;
+  }
+  .tb-phones a {
+    font-size: 0.78rem;
+  }
+}
+@media (max-width: 359px), (min-width: 1081px) and (max-width: 1200px) {
+  .brand .brand-by {
+    display: none;
   }
 }

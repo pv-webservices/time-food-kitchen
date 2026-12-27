@@ -1,6 +1,6 @@
 # JUST NOW image inventory
 
-The supplied logo (`client-files/new-website-logo.jpeg`) and two founder photographs in client-files/ are the only client images used. The web logo files `logo-240.webp`, `logo-480.webp` and `icon-180.png` are the supplied logo with its black surround removed. The supplied layout is a visual reference only. No third-party food images are included.
+The supplied logo (`client-files/new-website-logo.jpeg`), the parent company logo (`client-files/time-food-kitchen-logo.jpeg`) and two founder photographs in client-files/ are the only client images used. The web logo files `logo-240.webp`, `logo-480.webp` and `icon-180.png` are the supplied logo with its black surround removed. `tfk-logo-120.webp`, `tfk-logo-240.webp` and `tfk-logo-480.webp` are the Time Food Kitchen logo with transparent corners, used on the About page only. The supplied layout is a visual reference only. No third-party food images are included.
 
 The eleven food and serving illustrations below were created using the built-in OpenAI image generation tool. Original PNGs are in originals/ and the responsive WebP files used by the site are in public/assets/. These show illustrative dishes, not evidence of actual presentation or portion sizes.
 

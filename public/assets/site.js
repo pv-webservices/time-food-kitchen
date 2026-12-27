@@ -1,6 +1,7 @@
 import { validate } from './validate.js'
 import { enhanceSelect } from './select.js'
 import { WHATSAPP_NUMBER } from './config.js'
+import { initPlanner } from './planner.js'
 
 const whatsapp = String(WHATSAPP_NUMBER || '').replace(/\D/g, '')
 const waUrl = (text) => 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(text)
@@ -210,21 +211,9 @@ document.querySelectorAll('.cards.carousel').forEach((track) => {
   )
 })
 
-/* ── Plan prices: meal picker (mobile) ── */
-document.querySelectorAll('.rates-board').forEach((board) => {
-  const buttons = [...board.querySelectorAll('.rates-pick button')]
-  const contents = [...board.querySelectorAll('thead .holds')]
-  const cells = board.querySelectorAll('td[data-meal]')
-  const note = board.querySelector('.rates-holds')
-  function show(index) {
-    const { meal } = buttons[index].dataset
-    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)))
-    cells.forEach((cell) => cell.classList.toggle('on', cell.dataset.meal === meal))
-    note.textContent = contents[index].textContent
-  }
-  buttons.forEach((button, index) => button.addEventListener('click', () => show(index)))
-  show(0)
-})
+/* ── Plan picker ── */
+const planner = document.querySelector('.planner')
+if (planner) initPlanner(planner, waUrl)
 
 /* ── Reveals and counter ── */
 const revealables = [...document.querySelectorAll('[data-reveal]')]
