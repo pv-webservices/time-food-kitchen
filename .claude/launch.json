@@ -3,8 +3,12 @@
   "configurations": [
     {
       "name": "static-preview",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-c", "import http.server as h,os;B=h.SimpleHTTPRequestHandler;T=B.translate_path;E=B.end_headers;B.translate_path=lambda s,p:(lambda f:f+'.html' if os.path.isfile(f+'.html') else f)(T(s,p));B.end_headers=lambda s:(s.send_header('Cache-Control','no-store'),E(s))[1];os.chdir('public');h.ThreadingHTTPServer(('127.0.0.1',4400),B).serve_forever()"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "scripts/serve.mjs",
+        ".",
+        "4400"
+      ],
       "port": 4400
     }
   ]

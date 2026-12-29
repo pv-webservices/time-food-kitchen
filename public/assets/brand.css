@@ -5,8 +5,8 @@
   --lift: calc(var(--head-h) + 30px);
   --wa: #25d366;
   --wa-ink: #02240f;
-  --pat-light: url(/assets/pattern-light.webp) 0 0 / 560px;
-  --pat-dark: url(/assets/pattern-dark.webp) 0 0 / 560px;
+  --pat-light: url(/assets/images/decor/pattern-light.webp?v=f61b1925) 0 0 / 560px;
+  --pat-dark: url(/assets/images/decor/pattern-dark.webp?v=3a1e7a6d) 0 0 / 560px;
   --r-xl: clamp(28px, 4vw, 56px);
   scroll-padding-top: calc(var(--head-h) + 28px);
 }
@@ -14,8 +14,8 @@
   :root {
     --head-h: 64px;
     --lift: calc(var(--head-h) + 20px);
-    --pat-light: url(/assets/pattern-light.webp) 0 0 / 420px;
-    --pat-dark: url(/assets/pattern-dark.webp) 0 0 / 420px;
+    --pat-light: url(/assets/images/decor/pattern-light.webp?v=f61b1925) 0 0 / 420px;
+    --pat-dark: url(/assets/images/decor/pattern-dark.webp?v=3a1e7a6d) 0 0 / 420px;
   }
 }
 .ic {
@@ -531,7 +531,7 @@ header.compact .brand img {
   top: 0;
   width: clamp(84px, 13vw, 210px);
   aspect-ratio: 215 / 700;
-  background: url(/assets/spice-left.webp) left top / 100% auto no-repeat;
+  background: url(/assets/images/decor/spice-left.webp?v=8d048000) left top / 100% auto no-repeat;
   -webkit-mask: linear-gradient(#000 75%, transparent);
   mask: linear-gradient(#000 75%, transparent);
   pointer-events: none;
@@ -541,7 +541,7 @@ header.compact .brand img {
 }
 .menu::after {
   right: 0;
-  background-image: url(/assets/spice-right.webp);
+  background-image: url(/assets/images/decor/spice-right.webp?v=3185a733);
 }
 .incl {
   display: flex;
@@ -860,11 +860,14 @@ header.compact .brand img {
   left: 4.7%;
   top: 17.5%;
 }
-.orbit-logo {
+/* The boxes stand in front, so the bowls pass behind them as the ring turns. */
+.orbit-boxes {
   position: absolute;
-  inset: 34%;
-  width: 32%;
-  height: 32%;
+  left: 50%;
+  top: 50%;
+  width: 44%;
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 @keyframes orbit {
   to {
@@ -1097,7 +1100,7 @@ header.compact .brand img {
   bottom: 0;
   width: clamp(90px, 10vw, 170px);
   aspect-ratio: 215 / 420;
-  background: url(/assets/spice-left.webp) left bottom / 100% auto no-repeat;
+  background: url(/assets/images/decor/spice-left.webp?v=8d048000) left bottom / 100% auto no-repeat;
   -webkit-mask: linear-gradient(transparent, #000 30%);
   mask: linear-gradient(transparent, #000 30%);
   pointer-events: none;

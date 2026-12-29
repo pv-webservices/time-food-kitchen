@@ -22,6 +22,8 @@ export function enhanceSelect(select) {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'select-btn'
+  button.setAttribute('role', 'combobox')
+  if (select.required) button.setAttribute('aria-required', 'true')
   button.id = id + '-btn'
   button.setAttribute('aria-haspopup', 'listbox')
   button.setAttribute('aria-expanded', 'false')
@@ -61,7 +63,6 @@ export function enhanceSelect(select) {
     button.firstChild.textContent = opt ? opt.textContent : ''
     button.classList.toggle('placeholder', !select.value)
     options.forEach((li, i) => li.setAttribute('aria-selected', String(i === select.selectedIndex)))
-    if (select.value) button.removeAttribute('aria-invalid')
   }
   function highlight(i) {
     active = Math.max(0, Math.min(options.length - 1, i))

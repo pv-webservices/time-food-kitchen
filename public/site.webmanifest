@@ -1,0 +1,13 @@
+{
+  "name": "JUST NOW by Time Food Kitchen",
+  "short_name": "JUST NOW",
+  "description": "100% pure vegetarian home-cooked meals, delivered all over Mumbai.",
+  "start_url": "/",
+  "display": "browser",
+  "theme_color": "#012a12",
+  "background_color": "#01331a",
+  "icons": [
+    { "src": "/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -2,20 +2,20 @@
    Display: Rozha One (Indian Type Foundry). Body: Figtree. Both serve clear lining numerals. */
 @font-face {
   font-family: 'Rozha One';
-  src: url(/assets/rozha-latin.woff2) format('woff2');
+  src: url(/assets/fonts/rozha-latin.woff2?v=a59c71d6) format('woff2');
   font-display: swap;
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2122, U+2212;
 }
 @font-face {
   font-family: 'Rozha One';
-  src: url(/assets/rozha-latin-ext.woff2) format('woff2');
+  src: url(/assets/fonts/rozha-rupee.woff2?v=fc18acb4) format('woff2');
   font-display: swap;
-  unicode-range: U+20A0-20C0, U+0100-024F;
+  unicode-range: U+20B9;
 }
 @font-face {
   font-family: Figtree;
-  src: url(/assets/figtree-latin.woff2) format('woff2');
+  src: url(/assets/fonts/figtree-latin.woff2?v=4ba7d3d0) format('woff2');
   font-weight: 300 900;
   font-display: swap;
   unicode-range:
@@ -23,10 +23,10 @@
 }
 @font-face {
   font-family: Figtree;
-  src: url(/assets/figtree-latin-ext.woff2) format('woff2');
+  src: url(/assets/fonts/figtree-rupee.woff2?v=f2e67ba2) format('woff2');
   font-weight: 300 900;
   font-display: swap;
-  unicode-range: U+20A0-20C0, U+0100-024F;
+  unicode-range: U+20B9;
 }
 
 :root {
@@ -1423,12 +1423,13 @@ select:focus,
   background: #fff;
 }
 input[aria-invalid='true'],
+textarea[aria-invalid='true'],
 .select-btn[aria-invalid='true'] {
   border-color: #b3261e;
 }
 select {
   appearance: none;
-  background: #fffefa url(/assets/chevron.svg) no-repeat right 16px center / 18px;
+  background: #fffefa url(/assets/images/decor/chevron.svg?v=df103e8f) no-repeat right 16px center / 18px;
   padding-right: 46px;
 }
 /* Themed dropdown, enhanced from the native select */
@@ -1532,6 +1533,45 @@ select {
   color: #b3261e;
   font-size: 0.86rem;
   font-weight: 600;
+}
+.consent {
+  margin-top: 18px;
+}
+.field.consent label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.consent input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.direct {
+  margin-top: 14px;
+  font-size: 0.92rem;
+}
+.enquiry .direct a,
+.consent a,
+.policy p a:not(.btn) {
+  font-weight: 700;
+  color: var(--forest);
+}
+.status-link {
+  display: inline-block;
+  margin: 6px 18px 0 0;
+  padding-block: 8px;
+  color: inherit;
 }
 .submit {
   margin-top: 24px;
@@ -2015,6 +2055,55 @@ tfoot td {
 .policy .btn {
   margin-top: 36px;
 }
+.policy p + p {
+  margin-top: 12px;
+}
+.policy .buttons {
+  margin-top: 28px;
+}
+.policy .buttons .btn {
+  margin-top: 0;
+}
+
+.page-links {
+  display: grid;
+  gap: 4px;
+}
+.page-links a {
+  display: inline-block;
+  padding-block: 10px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+/* ───────── Breadcrumbs ───────── */
+.crumbs {
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crumbs li {
+  display: flex;
+  align-items: center;
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-inline: 10px;
+  opacity: 0.6;
+}
+.crumbs a {
+  padding-block: 8px;
+  color: inherit;
+}
+.crumbs [aria-current] {
+  font-weight: 700;
+}
 
 /* ───────── Footer ───────── */
 .site-foot {
@@ -2092,6 +2181,7 @@ tfoot td {
 .legal {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
   padding-block: 22px 28px;
@@ -2103,6 +2193,8 @@ tfoot td {
   gap: 22px;
 }
 .legal a {
+  display: inline-block;
+  padding-block: 6px;
   color: var(--on-dark);
 }
 .site-foot :focus-visible,

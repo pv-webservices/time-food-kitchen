@@ -1,39 +1,76 @@
 # JUST NOW · Time Food Kitchen
 
-Eight-page vegetarian tiffin website. It is a plain static site: HTML, CSS, a little browser JavaScript, WebP images and two locally served fonts (Rozha One and Figtree). There is no build step, no Node.js, no server code and no database.
+Vegetarian tiffin website: eight pages and a 404 page. It is a plain static site: HTML, CSS, a little browser JavaScript, WebP and AVIF images and two locally served fonts (Rozha One and Figtree). There is no build step, server code or database. Node.js is used only on your computer, for the checks below.
+
+Live address: https://www.timefoodkitchen.in
 
 ## Folder layout
 
-- `public/` is the website. Everything in it is published.
-  - `index.html`, `meal-plans.html`, `six-day-meal-plan.html`, `about-us.html`, `trial.html`, `contact-us.html`, `faqs.html`, `privacy-policy.html` and `404.html`.
-  - `assets/site.css` is the design system: colours, type, buttons, cards and sections. `assets/brand.css` loads after it and holds the header, drawer, footer, mobile action bar, WhatsApp chat card, patterned backgrounds and the biryani, hygiene and delivery sections. `assets/plans.css` is loaded only by the home and meal plan pages and holds the bar under the hero, the 26-day calendar, the plan picker and the trial ticket.
-  - `assets/icons.svg` is the icon set, used as `<use href="/assets/icons.svg#name">`.
-  - `assets/site.js` runs the mobile drawer, sticky header, WhatsApp chat card, mobile action bar, meal carousel, scroll reveals, URL preselection (`?meal=` and `?topic=`) and the WhatsApp forms. `assets/planner.js` is the plan picker (meal, lunch or dinner, length, total, WhatsApp order link). `assets/select.js` is the themed dropdown and `assets/validate.js` checks form fields.
-  - `assets/config.js` holds the WhatsApp number the forms use.
-  - `robots.txt` and `sitemap.xml`.
-- `vercel.json` tells Vercel to serve `public/` as-is with clean URLs and security headers.
-- `client-files/` holds the client's supplied logo, founder photos, menu document and brief. Not published.
-- `originals/` holds full-size source PNGs of the illustrative food images. Not published. See `IMAGE-SOURCES.md`.
+```
+public/                  the website; everything in it is published
+  *.html                 the eight pages and 404.html
+  favicon.*, icon-*.png, apple-touch-icon.png, site.webmanifest, og-image.jpg
+  robots.txt, sitemap.xml   written by `npm run sync`
+  assets/
+    *.css, *.js, icons.svg
+    fonts/
+    images/brand/          logos and the tiffin boxes
+    images/food/           dishes, hero, bowls
+    images/illustrations/  hygiene and delivery pictures
+    images/people/         founder photos
+    images/decor/          patterns, spice corners, chevron
+source-files/            originals, never published
+  client/                logo, founder photos, tiffin boxes, menu document, brief
+  generated/             full-size PNGs of the illustrative food images
+scripts/                 sync, audit, live check, preview server
+tests/                   automated tests
+docs/                    guides and the image inventory
+vercel.json              output folder, clean URLs, redirects, headers, caching
+```
+
+- `assets/site.css` is the design system. `assets/brand.css` loads after it and holds the header, drawer, footer, mobile action bar, chat card, rotating bowls and the biryani, hygiene and delivery sections. `assets/plans.css` is loaded only by the home and meal plan pages.
+- `assets/site.js` runs the drawer, sticky header, chat card, action bar, carousel and reveals. It loads `enquiry.js` (WhatsApp forms, with `select.js` and `validate.js`) and `planner.js` (plan picker) only where they are needed. `whatsapp.js` builds the chat links.
+
+## Commands
+
+Run `npm install` once. Tests use the Google Chrome already on the computer.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Preview with the same clean URLs, redirects and headers as Vercel |
+| `npm run sync` | Rewrites the SEO block, structured data, WhatsApp page messages, file versions, sitemap and robots.txt |
+| `npm run audit` | Checks titles, descriptions, canonicals, headings, links, images, structured data, sitemap, phone numbers and that no email is present |
+| `npm test` | Unit, WhatsApp, layout and accessibility tests. WhatsApp and calls are mocked, so nothing is sent |
+| `npm run check:live` | Read-only check of the deployed site |
+
+**Before every commit: `npm run sync`, `npm run audit`, `npm test`.** Sync matters because CSS, JavaScript and images are cached for a year under a version number that it updates.
 
 ## Phone numbers, WhatsApp and hours
 
 The kitchen's number for calls and WhatsApp is +91 73047 49013. A second number, +91 78238 49013, is listed for calls only: top bar, mobile drawer, footer, and the home, About and Contact pages. Opening hours are 9 am to 6 pm, shown in the same places and in the FAQs.
 
-The WhatsApp number is in two places:
+The website has no email. All enquiries go through WhatsApp or a phone call.
 
-- `public/assets/config.js` (country code, digits only) is used by the trial and contact forms. They open WhatsApp with the visitor's name, mobile, meal, area and message written out. The visitor presses Send in WhatsApp. Nothing is stored on the website.
-- The call and WhatsApp links in every HTML file. To change the number, replace `917304749013` and `73047 49013` in all nine pages as well as in `config.js`.
+**To change the WhatsApp number**, edit it in three places, then run `npm run sync` and `npm run audit`:
+
+1. `public/assets/config.js`: country code then number, digits only. Used by the forms, chat card and plan picker.
+2. `phones` in `scripts/site.config.mjs`: used in the structured data.
+3. The call and WhatsApp links in all nine HTML files: replace `917304749013` and `73047 49013`.
+
+**To change the message a page's WhatsApp buttons start with**, edit `whatsapp` for that page in `scripts/site.config.mjs` and run `npm run sync`. It updates every link marked `data-wa`. Links for one meal or plan have their own message in the HTML.
+
+The trial and contact forms open WhatsApp with the details written out, and the visitor presses Send there. The website stores nothing.
 
 ## Deploy on Vercel
 
-1. Push this folder to a Git repository and import it in Vercel, or run `vercel` in this folder.
-2. Vercel reads `vercel.json`: framework "Other", no install step, output folder `public`. Leave the Build Command empty if the dashboard asks.
-3. Add the domain `timefoodkitchen.in` under Project → Settings → Domains. Canonical tags and the sitemap already use `https://timefoodkitchen.in`.
-4. After the first deploy, check `/meal-plans` (clean URL), `/missing` (custom 404 page) and both forms on a phone.
+1. Run the three commands above, commit, and push to `main`.
+2. Check in Vercel → Deployments that a new Production deployment started. If not, check Settings → Git.
+3. Vercel reads `vercel.json`: no install step, no build, output folder `public`. Leave the dashboard build settings empty. No environment variables are needed.
+4. When it is live, run `npm run check:live`.
 
-## Preview locally
+`www.timefoodkitchen.in` is the main address and the bare domain redirects to it. That redirect is set in Vercel → Settings → Domains. Do not add one to `vercel.json`, or the two will loop.
 
-Run the `static-preview` entry in `.claude/launch.json` (needs only Python) and open `http://localhost:4400`. It serves clean URLs like `/meal-plans` the way Vercel does. `vercel dev` also works. Opening `public/index.html` directly shows the page, but the menu links will not resolve.
+See [docs/DOMAIN-AND-HOSTING.md](docs/DOMAIN-AND-HOSTING.md) for keeping the site online and [docs/GOOGLE-SEARCH-CONSOLE.md](docs/GOOGLE-SEARCH-CONSOLE.md) for Google.
 
 ## Editing content
 
@@ -47,7 +84,9 @@ Run the `static-preview` entry in `.claude/launch.json` (needs only Python) and 
 - The six-day plan has its own page and one mention on the home page. Do not repeat it elsewhere.
 - Delivery is Monday to Saturday, all over Mumbai. The trial is paid, so do not describe it as free.
 - The Content-Security-Policy in `vercel.json` blocks inline scripts and inline `style=""` attributes, and only allows files from this site. Put behaviour in `assets/site.js`. Reveal delays use `data-d` attributes.
-- Images use two WebP widths with `srcset`. To add or replace one, export WebP files at the same names and sizes into `public/assets/`.
+- Titles and descriptions are edited in each HTML file. Everything between `<!-- seo:start -->` and `<!-- seo:end -->` is written by `npm run sync`, so do not edit it by hand.
+- Images come in several widths with `srcset`. To replace one, export the same names and sizes into its folder under `public/assets/images/`, then run `npm run sync`. Never put a camera original in `public/`.
+- To add a page, copy an existing one, add it to `PAGES` in `scripts/site.config.mjs`, and run `npm run sync`.
 
 ## Client review before publishing
 
@@ -59,5 +98,6 @@ Run the `static-preview` entry in `.claude/launch.json` (needs only Python) and 
 - Confirm the address wording: Near Paper Box, Mahakali Caves Road, Andheri East, Mumbai – 400093.
 - Verify the steamed rice portion. The supplied Word document flags it as an interpretation of the handwritten menu.
 - Do not state a weight for the veg dum biryani. The client asked for it to be removed; the separate container is described as serving 2.
-- Confirm the founder's experience. The site says 30 years. The original brief in `client-files/` says 40.
+- Confirm the founder's experience. The site says 30 years. The original brief in `source-files/client/` says 40.
+- Confirm the claims printed on the tiffin boxes now shown on the home page, such as "No Preservative".
 - Approve trial terms, the privacy wording and the illustrative food photos. The generated photos are illustrative. The founder pictures and logo come from the client.

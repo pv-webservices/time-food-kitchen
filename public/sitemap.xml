@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://timefoodkitchen.in/</loc></url>
-<url><loc>https://timefoodkitchen.in/meal-plans</loc></url>
-<url><loc>https://timefoodkitchen.in/six-day-meal-plan</loc></url>
-<url><loc>https://timefoodkitchen.in/about-us</loc></url>
-<url><loc>https://timefoodkitchen.in/trial</loc></url>
-<url><loc>https://timefoodkitchen.in/contact-us</loc></url>
-<url><loc>https://timefoodkitchen.in/faqs</loc></url>
-<url><loc>https://timefoodkitchen.in/privacy-policy</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.timefoodkitchen.in/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/meal-plans</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/six-day-meal-plan</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/about-us</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/trial</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/contact-us</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/faqs</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://www.timefoodkitchen.in/privacy-policy</loc><lastmod>2026-12-29</lastmod></url>
+</urlset>

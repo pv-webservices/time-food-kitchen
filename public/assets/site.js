@@ -1,21 +1,4 @@
-import { validate } from './validate.js'
-import { enhanceSelect } from './select.js'
-import { WHATSAPP_NUMBER } from './config.js'
-import { initPlanner } from './planner.js'
-
-const whatsapp = String(WHATSAPP_NUMBER || '').replace(/\D/g, '')
-const waUrl = (text) => 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(text)
-function openWhatsApp(text) {
-  // A real link click keeps the user gesture, so browsers open WhatsApp instead of blocking a popup.
-  const link = Object.assign(document.createElement('a'), {
-    href: waUrl(text),
-    target: '_blank',
-    rel: 'noopener',
-  })
-  document.body.append(link)
-  link.click()
-  link.remove()
-}
+import { waUrl } from './whatsapp.js?v=5ed5aded'
 
 const root = document.documentElement
 root.classList.add('js')
@@ -98,93 +81,19 @@ function onScroll() {
   }
 }
 addEventListener('scroll', onScroll, { passive: true })
-onScroll()
 if (dock && 'IntersectionObserver' in window) {
   const watch = new IntersectionObserver((entries) => {
     formVisible = entries.some((e) => e.isIntersecting)
     onScroll()
   })
+  // Observers report once as soon as the page is laid out, so this also sets the first state.
   document.querySelectorAll('form.enquiry, .site-foot .legal').forEach((el) => watch.observe(el))
-}
+} else onScroll()
 
+/* ── Enquiry form. Its button stays disabled until this loads, so details never end up in the page
+   address. The direct WhatsApp and call links beside it always work. ── */
 const form = document.querySelector('form.enquiry')
-if (form && location.search) {
-  const params = new URLSearchParams(location.search)
-  for (const name of ['topic', 'meal']) {
-    const value = params.get(name)
-    const field = value && form.elements[name]
-    if (field && [...field.options].some((o) => o.value === value)) field.value = value
-  }
-}
-
-/* ── Themed dropdowns ── */
-document.querySelectorAll('form.enquiry select').forEach(enhanceSelect)
-
-/* ── Enquiry form ── */
-if (form) {
-  form.noValidate = true
-  const status = form.querySelector('[role=status]')
-  form.addEventListener('input', (e) => {
-    e.target.setCustomValidity?.('')
-    e.target.removeAttribute('aria-invalid')
-    status.textContent = ''
-    status.classList.remove('error')
-  })
-  function invalid(field, message) {
-    if (field.tagName === 'SELECT') {
-      const trigger = field.parentElement.querySelector('.select-btn')
-      trigger.setAttribute('aria-invalid', 'true')
-      trigger.focus()
-      status.classList.add('error')
-      status.textContent = message
-      return
-    }
-    field.setAttribute('aria-invalid', 'true')
-    field.setCustomValidity(message)
-    field.reportValidity()
-  }
-  form.addEventListener('submit', (e) => {
-    e.preventDefault()
-    const values = Object.fromEntries(new FormData(form))
-    const error = validate(values)
-    if (error) return invalid(form.elements[error.field], error.message)
-    const missing = [...form.elements].find((el) => el.willValidate && !el.checkValidity())
-    if (missing)
-      return invalid(
-        missing,
-        missing.tagName === 'SELECT' ? 'Please choose a meal plan.' : missing.validationMessage,
-      )
-    if (!whatsapp) {
-      status.classList.add('error')
-      status.textContent = 'WhatsApp enquiries are not set up yet. Please try again later.'
-      return status.focus()
-    }
-    openWhatsApp(enquiryText(values))
-    status.classList.remove('error')
-    status.textContent = 'WhatsApp is opening with your request. Press Send in WhatsApp to reach the kitchen.'
-    status.focus()
-  })
-  function enquiryText(values) {
-    const label = (name) => form.elements[name]?.selectedOptions?.[0]?.textContent.trim()
-    const intro =
-      values.topic === 'trial'
-        ? 'Hello Just Now! I would like to request a 3-day trial.'
-        : 'Hello Just Now! Enquiry: ' + label('topic')
-    const lines = [
-      intro,
-      '',
-      'Name: ' + values.name.trim(),
-      'Mobile: ' + values.phone.trim(),
-      values.meal && 'Meal: ' + label('meal'),
-      values.area?.trim() && 'Area / PIN: ' + values.area.trim(),
-      values.message?.trim() && 'Message: ' + values.message.trim(),
-    ]
-    return lines
-      .filter((line) => line !== undefined && line !== false && line !== '')
-      .join('\n')
-      .replace('\n', '\n\n')
-  }
-}
+if (form) import('./enquiry.js?v=a5547b07').then(({ initEnquiry }) => initEnquiry(form))
 
 /* ── Meal carousel (mobile) ── */
 document.querySelectorAll('.cards.carousel').forEach((track) => {
@@ -213,7 +122,7 @@ document.querySelectorAll('.cards.carousel').forEach((track) => {
 
 /* ── Plan picker ── */
 const planner = document.querySelector('.planner')
-if (planner) initPlanner(planner, waUrl)
+if (planner) import('./planner.js?v=6b8c8dac').then(({ initPlanner }) => initPlanner(planner, waUrl))
 
 /* ── Reveals and counter ── */
 const revealables = [...document.querySelectorAll('[data-reveal]')]
@@ -235,13 +144,17 @@ if (!reduce.matches && 'IntersectionObserver' in window) {
     },
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
   )
-  for (const el of revealables) {
-    // Only hide what starts below the fold, so nothing visible ever flashes.
-    if (el.getBoundingClientRect().top > innerHeight) {
-      el.classList.add('pending')
-      observer.observe(el)
+  // Only hide what starts below the fold, so nothing visible ever flashes. An observer supplies the
+  // positions after the first layout, where measuring here would force the browser to do one early.
+  const sorter = new IntersectionObserver((entries) => {
+    sorter.disconnect()
+    for (const { target, boundingClientRect } of entries) {
+      if (boundingClientRect.top <= innerHeight) continue
+      target.classList.add('pending')
+      observer.observe(target)
     }
-  }
+  })
+  revealables.forEach((el) => sorter.observe(el))
   document.querySelectorAll('.count').forEach((el) => observer.observe(el))
 }
 function countUp(el) {

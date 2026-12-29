@@ -1,19 +1,45 @@
-export function validate(data) {
-  const name = (data.name || '').trim()
-  if (name.length < 2 || name.length > 80 || !/\p{L}/u.test(name) || /[\r\n<>]/.test(name))
-    return { field: 'name', message: 'Enter your full name.' }
-  const phone = (data.phone || '').replace(/[\s()-]/g, '')
-  if (data.phone?.length > 20 || !/^(?:\+?91|0)?[6-9]\d{9}$/.test(phone))
-    return { field: 'phone', message: 'Enter a 10-digit Indian mobile number, with or without +91.' }
-  const area = (data.area || '').trim()
-  if (
-    (area || data.message === undefined) &&
-    (area.length < 2 ||
-      area.length > 100 ||
-      /[\r\n<>]/.test(area) ||
-      !(/\p{L}/u.test(area) || /^[1-9]\d{5}$/.test(area)))
-  )
-    return { field: 'area', message: 'Enter a locality or a 6-digit PIN code.' }
-  if (data.message !== undefined && (data.message.trim().length < 2 || data.message.length > 800))
-    return { field: 'message', message: 'Enter your enquiry in 2 to 800 characters.' }
+const MAX = { name: 80, area: 100, message: 800 }
+const hasLetter = /\p{L}/u
+const unsafe = /[\r\n<>]/
+
+const checks = {
+  name(value) {
+    if (value.length < 2 || value.length > MAX.name || !hasLetter.test(value) || unsafe.test(value))
+      return 'Enter your full name, 2 to 80 characters.'
+  },
+  phone(value) {
+    if (!/^\+?\d{10,15}$/.test(value.replace(/[\s().-]/g, '')))
+      return 'Enter a phone number with 10 to 15 digits, with or without +91.'
+  },
+  area(value) {
+    const isPlace = value.length >= 2 && value.length <= MAX.area && !unsafe.test(value) && hasLetter.test(value)
+    if (!isPlace && !/^[1-9]\d{5}$/.test(value)) return 'Enter a locality or a 6-digit PIN code.'
+  },
+  message(value) {
+    if (value.length < 2 || value.length > MAX.message) return 'Enter your enquiry in 2 to 800 characters.'
+  },
+}
+const missing = {
+  meal: 'Choose a meal.',
+  topic: 'Choose what we can help with.',
+  consent: 'Tick the box to continue.',
+}
+
+/**
+ * Checks the form values, whether typed, autofilled or set by a script.
+ * @param {Record<string, string>} values
+ * @param {string[]} required names of the fields that cannot be empty
+ * @returns {{ field: string, message: string }[]} one entry per invalid field, in form order
+ */
+export function validate(values, required) {
+  const names = [...new Set([...required, ...Object.keys(values)])]
+  const order = ['topic', 'name', 'phone', 'meal', 'area', 'message', 'consent']
+  return names
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b))
+    .flatMap((field) => {
+      const value = String(values[field] ?? '').trim()
+      if (!value && !required.includes(field)) return []
+      const message = checks[field] ? checks[field](value) : value ? undefined : missing[field]
+      return message ? [{ field, message }] : []
+    })
 }

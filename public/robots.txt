@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://timefoodkitchen.in/sitemap.xml
+
+Sitemap: https://www.timefoodkitchen.in/sitemap.xml
